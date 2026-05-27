@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ru" class="h-full bg-slate-900 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор Каруселей Instagram 4:5 — Горизонт с ИИ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for ultimate design flexibility -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;700&family=Raleway:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas for instant client-side PNG exports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Lock preview aspect ratio to exactly 4:5 (Instagram Portrait format) */
+        .instagram-slide-ratio {
+            aspect-ratio: 4 / 5;
+        }
+        /* Custom scrollbars for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col overflow-hidden">
+
+<!-- Header Navigation Bar -->
+<header class="bg-slate-950 border-b border-slate-800 px-6 py-4 shrink-0 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+        <!-- Brand SVG Logo on Transparent Background inside App Header -->
+        <div class="p-1.5 flex items-center justify-center">
+            <svg class="w-10 h-6 text-white" viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 10 45 L 35 45 C 38 45 38 30 43 30 C 48 30 48 45 53 45 C 58 45 58 20 63 20 C 68 20 68 45 73 45 C 78 45 78 12 84 12 C 90 12 90 45 96 45 C 102 45 102 5 109 5 C 116 5 116 45 122 45 C 128 45 128 25 133 25 C 138 25 138 45 143 45 C 148 45 148 30 153 30 C 158 30 158 45 190 45" />
+            </svg>
+        </div>
+        <div>
+            <h1 class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">ГОРИЗОНТ Конструктор</h1>
+            <p class="text-xs text-slate-400">Интеллектуальный генератор каруселей Центра Недвижимости</p>
+        </div>
+    </div>
+    <div class="flex items-center space-x-3">
+        <span class="text-xs bg-violet-500/10 text-violet-400 border border-violet-500/20 px-2.5 py-1 rounded-full font-medium flex items-center gap-1">
+            <i class="fa-solid fa-wand-magic-sparkles text-[10px] mr-1"></i> Gemini 2.5 Active
+        </span>
+    </div>
+</header>
+
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+    
+    <!-- Left Panel: Control Center & Slide Editors (Scrollable) -->
+    <section class="w-full lg:w-1/2 bg-slate-900 border-r border-slate-800 flex flex-col h-full overflow-hidden">
+        <!-- Tab Navigation (Global Theme vs. Active Slide Content vs. AI Assistant) -->
+        <div class="bg-slate-950 border-b border-slate-800 px-6 py-2 flex space-x-4 shrink-0 overflow-x-auto">
+            <button id="tab-content-btn" onclick="switchTab('content')" class="py-2.5 px-1 border-b-2 border-rose-500 text-rose-500 font-semibold text-sm transition-all flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-pen-to-square"></i> Текст и контент
+            </button>
+            <button id="tab-design-btn" onclick="switchTab('design')" class="py-2.5 px-1 border-b-2 border-transparent text-slate-400 hover:text-white font-medium text-sm transition-all flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-palette"></i> Дизайн и шаблоны
+            </button>
+            <button id="tab-ai-btn" onclick="switchTab('ai')" class="py-2.5 px-1 border-b-2 border-transparent text-violet-400 hover:text-violet-300 font-medium text-sm transition-all flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ ИИ-Помощник
+            </button>
+        </div>
+
+        <!-- Scrollable settings content -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-8">
+            
+            <!-- Tab A: Content Editor -->
+            <div id="tab-content" class="space-y-6">
+                <!-- Slide Selector Grid -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Выберите слайд для редактирования</label>
+                    <div class="grid grid-cols-5 gap-2" id="slide-selector-grid">
+                        <!-- Dynamic generated buttons for slides -->
+                    </div>
+                </div>
+
+                <!-- Active Slide Form -->
+                <div class="bg-slate-950/50 rounded-2xl p-5 border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span id="editor-slide-title" class="font-bold text-slate-200 text-sm">Слайд 1: Обложка</span>
+                        <span id="editor-layout-badge" class="text-[10px] bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md uppercase tracking-wider font-semibold">Обложка</span>
+                    </div>
+
+                    <!-- Slide Layout type selector -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Макет слайда</label>
+                        <select id="slide-layout-select" onchange="updateSlideLayout()" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-rose-500 text-slate-200">
+                            <option value="cover">Титульный (Обложка)</option>
+                            <option value="standard">Стандартный (Заголовок + Текст)</option>
+                            <option value="highlight">Акцентный (Плашка со сравнением ставок)</option>
+                            <option value="checklist">Чек-лист (Пошаговый план)</option>
+                            <option value="cta">Финальный призыв (Call to Action)</option>
+                        </select>
+                    </div>
+
+                    <!-- Header Text Input with mini AI-refine button -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-medium text-slate-400">Заголовок / Надпись сверху</label>
+                            <button onclick="aiRefineField('header')" class="text-[11px] text-violet-400 hover:text-violet-300 flex items-center gap-1 font-semibold transition">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Улучшить
+                            </button>
+                        </div>
+                        <input type="text" id="slide-header-input" oninput="updateSlideContent()" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-rose-500 text-slate-200" placeholder="Заголовок слайда">
+                    </div>
+
+                    <!-- Main Body Text Area with mini AI-refine button -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-medium text-slate-400">Главное сообщение / Описание</label>
+                            <button onclick="aiRefineField('body')" class="text-[11px] text-violet-400 hover:text-violet-300 flex items-center gap-1 font-semibold transition">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Написать сочно
+                            </button>
+                        </div>
+                        <textarea id="slide-body-input" oninput="updateSlideContent()" rows="4" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-rose-500 text-slate-200 resize-none" placeholder="Основной текст слайда..."></textarea>
+                    </div>
+
+                    <!-- Visual Accent Block Data (only visible for relevant layouts) -->
+                    <div id="accent-data-container" class="hidden bg-slate-900/50 p-3 rounded-lg border border-slate-800 space-y-3">
+                        <p class="text-[11px] font-semibold text-rose-400 uppercase tracking-wider">Настройка блока сравнения</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-[10px] text-slate-400 block mb-1">Было (Ставка)</label>
+                                <input type="text" id="slide-accent-was" oninput="updateSlideContent()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs focus:outline-none focus:border-rose-500" value="6%">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 block mb-1">Будет (Ставка)</label>
+                                <input type="text" id="slide-accent-will" oninput="updateSlideContent()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs focus:outline-none focus:border-rose-500" value="8%-12%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Badge Text (для cover слайдов) -->
+                    <div id="badge-data-container" class="hidden bg-slate-900/50 p-3 rounded-lg border border-slate-800 space-y-3">
+                        <p class="text-[11px] font-semibold text-rose-400 uppercase tracking-wider">Текст на бэджа</p>
+                        <div>
+                            <label class="text-[10px] text-slate-400 block mb-1">Текст бэджа (верхний значок)</label>
+                            <input type="text" id="slide-badge-text" oninput="updateSlideContent()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs focus:outline-none focus:border-rose-500" value="АКТУАЛЬНО 2026">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab B: Design Customizer -->
+            <div id="tab-design" class="hidden space-y-6">
+                <!-- Visual Presets (Quick Themes) -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Готовые цветовые темы</label>
+                    <div class="grid grid-cols-2 gap-3" id="theme-presets-grid">
+                        <!-- Dynamic preset cards -->
+                    </div>
+                </div>
+
+                <!-- Custom Typography Selection -->
+                <div class="space-y-4">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2">Шрифты и Текст слайда</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Заголовки слайда</label>
+                            <select id="font-header-select" onchange="updateDesign()" class="w-full bg-slate-950 border border-slate-800 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-rose-500 text-slate-200">
+                                <option value="'Montserrat', sans-serif">Montserrat (Bold)</option>
+                                <option value="'Playfair Display', serif">Playfair (Premium)</option>
+                                <option value="'Manrope', sans-serif">Manrope (Modern)</option>
+                                <option value="'Inter', sans-serif">Inter (Clean)</option>
+                                <option value="'Oswald', sans-serif">Oswald (Dynamic)</option>
+                                <option value="'Raleway', sans-serif">Raleway</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Основной текст</label>
+                            <select id="font-body-select" onchange="updateDesign()" class="w-full bg-slate-950 border border-slate-800 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-rose-500 text-slate-200">
+                                <option value="'Inter', sans-serif">Inter (Default)</option>
+                                <option value="'Manrope', sans-serif">Manrope (Clean)</option>
+                                <option value="'Montserrat', sans-serif">Montserrat</option>
+                                <option value="'Raleway', sans-serif">Raleway</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand and Expert Customization -->
+                <div class="space-y-4">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2">Настройка бренда</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Brand/Agency text -->
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Название бренда</label>
+                            <input type="text" id="brand-name-input" oninput="updateBranding()" class="w-full bg-slate-950 border border-slate-800 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-rose-500 text-slate-200" value="ГОРИЗОНТ">
+                        </div>
+                        <!-- Expert Name text -->
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Подпись / Слоган</label>
+                            <input type="text" id="expert-name-input" oninput="updateBranding()" class="w-full bg-slate-950 border border-slate-800 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-rose-500 text-slate-200" value="ЦЕНТР НЕДВИЖИМОСТИ">
+                        </div>
+                    </div>
+
+                    <!-- BRAND CUSTOMIZATION FEATURES ADDED HERE: Brand Font & Color Controls -->
+                    <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-800 space-y-3">
+                        <p class="text-[11px] font-bold text-rose-400 uppercase tracking-wider"><i class="fa-solid fa-paintbrush mr-1"></i> Тонкая настройка стиля бренда</p>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Brand Font Select -->
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Шрифт бренда</label>
+                                <select id="font-brand-select" onchange="updateBranding()" class="w-full bg-slate-900 border border-slate-800 rounded py-1 px-2 text-xs focus:outline-none focus:border-rose-500 text-slate-200">
+                                    <option value="'Montserrat', sans-serif">Montserrat</option>
+                                    <option value="'Playfair Display', serif">Playfair Display</option>
+                                    <option value="'Manrope', sans-serif">Manrope</option>
+                                    <option value="'Inter', sans-serif">Inter</option>
+                                    <option value="'Oswald', sans-serif">Oswald</option>
+                                    <option value="'Raleway', sans-serif">Raleway</option>
+                                </select>
+                            </div>
+                            <!-- Brand Color Picker -->
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Цвет бренда</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="color" id="color-brand-input" oninput="updateBranding()" class="bg-transparent border border-slate-800 rounded w-8 h-7 cursor-pointer" value="#ffffff">
+                                    <span class="text-[10px] text-slate-400 uppercase font-mono" id="color-brand-hex">#ffffff</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Sloagn Font Select -->
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Шрифт слогана</label>
+                                <select id="font-slogan-select" onchange="updateBranding()" class="w-full bg-slate-900 border border-slate-800 rounded py-1 px-2 text-xs focus:outline-none focus:border-rose-500 text-slate-200">
+                                    <option value="'Inter', sans-serif">Inter</option>
+                                    <option value="'Manrope', sans-serif">Manrope</option>
+                                    <option value="'Montserrat', sans-serif">Montserrat</option>
+                                    <option value="'Raleway', sans-serif">Raleway</option>
+                                </select>
+                            </div>
+                            <!-- Slogan Color Picker -->
+                            <div>
+                                <label class="block text-[10px] text-slate-400 mb-1">Цвет слогана</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="color" id="color-slogan-input" oninput="updateBranding()" class="bg-transparent border border-slate-800 rounded w-8 h-7 cursor-pointer" value="#9ca3af">
+                                    <span class="text-[10px] text-slate-400 uppercase font-mono" id="color-slogan-hex">#9ca3af</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Logo Uploader -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">Заменить логотип</label>
+                            <div class="relative bg-slate-950 border border-dashed border-slate-800 rounded-lg p-3 text-center hover:border-rose-500/50 transition duration-150 cursor-pointer">
+                                <input type="file" id="logo-uploader" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleImageUpload(event, 'logo')">
+                                <div class="text-xs text-slate-400">
+                                    <i class="fa-solid fa-cloud-arrow-up text-lg mb-1 block text-slate-500"></i>
+                                    Загрузить PNG
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Custom Expert Face Upload -->
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">Фото эксперта</label>
+                            <div class="relative bg-slate-950 border border-dashed border-slate-800 rounded-lg p-3 text-center hover:border-rose-500/50 transition duration-150 cursor-pointer">
+                                <input type="file" id="expert-uploader" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleImageUpload(event, 'expert')">
+                                <div class="text-xs text-slate-400">
+                                    <i class="fa-solid fa-user-tie text-lg mb-1 block text-slate-500"></i>
+                                    Заменить фото
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual elements toggle -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-2">Декоративные элементы</h3>
+                    <div class="flex flex-col gap-2">
+                        <!-- Toggle Logo Visibility Feature -->
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="toggle-slide-logo" checked onchange="updateDesign()" class="rounded border-slate-800 text-rose-500 focus:ring-rose-500 bg-slate-950">
+                            <span class="text-xs text-slate-300">Показывать логотип на слайдах</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="toggle-grid-lines" checked onchange="updateDesign()" class="rounded border-slate-800 text-rose-500 focus:ring-rose-500 bg-slate-950">
+                            <span class="text-xs text-slate-300">Фоновая сетка чертежа</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="toggle-card-glass" checked onchange="updateDesign()" class="rounded border-slate-800 text-rose-500 focus:ring-rose-500 bg-slate-950">
+                            <span class="text-xs text-slate-300">Стеклянная подложка (Glassmorphism)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="toggle-swipe-dots" checked onchange="updateDesign()" class="rounded border-slate-800 text-rose-500 focus:ring-rose-500 bg-slate-950">
+                            <span class="text-xs text-slate-300">Точки навигации (свайп карусели)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab C: AI Generator Tab -->
+            <div id="tab-ai" class="hidden space-y-6">
+                <!-- AI State Card -->
+                <div class="bg-gradient-to-r from-violet-600/25 via-fuchsia-600/15 to-rose-600/10 p-5 rounded-2xl border border-violet-500/20 space-y-3 relative overflow-hidden">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-violet-400 text-lg animate-pulse"></i>
+                        <h4 class="font-extrabold text-sm tracking-wide text-violet-300 uppercase">ИИ-генератор контента</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Напишите тему, и наш ИИ, настроенный под специфику недвижимости Санкт-Петербурга, создаст полностью готовую структуру слайдов и сочный текст для поста.
+                    </p>
+                </div>
+
+                <!-- Generate Carousel Section -->
+                <div class="bg-slate-950/50 rounded-2xl p-5 border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Генерация новой карусели</h3>
+                    
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1.5">Какую карусель мы создадим сегодня?</label>
+                        <textarea id="ai-topic-input" rows="3" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:border-violet-500 text-slate-200 resize-none" placeholder="Например: Как сэкономить до 1.5 млн рублей на рассрочке новостройки в Санкт-Петербурге..."></textarea>
+                    </div>
+
+                    <!-- Preset helper buttons -->
+                    <div>
+                        <span class="text-[10px] text-slate-500 uppercase block mb-2 font-bold">Быстрые шаблоны:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="applyAiPreset('Топ-5 районов СПб для инвестиций в 2026 году')" class="text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800 transition">📍 Топ районов</button>
+                            <button onclick="applyAiPreset('Инструкция: как купить новостройку без ипотеки через рассрочку')" class="text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800 transition">🔑 Рассрочка vs Ипотека</button>
+                            <button onclick="applyAiPreset('Что такое эскроу-счета и безопасна ли покупка квартиры на этапе котлована')" class="text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-800 transition">🛡️ Безопасность сделки</button>
+                        </div>
+                    </div>
+
+                    <button id="ai-generate-btn" onclick="aiGenerateCarousel()" class="w-full bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:opacity-95 text-white py-3 rounded-xl text-xs font-extrabold tracking-wide uppercase transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ Сгенерировать карусель
+                    </button>
+                </div>
+
+                <!-- Generate Caption Section -->
+                <div class="bg-slate-950/50 rounded-2xl p-5 border border-slate-800 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Написание поста под карусель</h3>
+                        <span class="text-[9px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded uppercase tracking-wider">Капшн</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">ИИ проанализирует все 10 слайдов вашей карусели и составит под них длинный вовлекающий пост для Instagram с эмодзи и хэштегами.</p>
+                    
+                    <button id="ai-caption-btn" onclick="aiGenerateCaption()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 py-2.5 rounded-xl text-xs font-bold transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-pen"></i> ✨ Сформировать сочный пост
+                    </button>
+
+                    <!-- Textarea for post output (Hidden initially, opens on demand) -->
+                    <div id="ai-caption-container" class="hidden space-y-2 mt-3">
+                        <textarea id="ai-caption-output" rows="8" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs focus:outline-none text-slate-300" readonly></textarea>
+                        <button onclick="copyCaptionToClipboard()" class="w-full bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/20 py-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Скопировать текст поста
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Actions Area -->
+            <div class="bg-slate-950 rounded-2xl p-5 border border-slate-800 space-y-4">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Действия с каруселью</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="downloadActiveSlide()" class="bg-slate-800 hover:bg-slate-700 text-white py-3 px-4 rounded-xl text-xs font-bold transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Скачать этот слайд
+                    </button>
+                    <button onclick="downloadAllSlides()" class="bg-gradient-to-r from-rose-500 to-amber-500 hover:opacity-90 text-white py-3 px-4 rounded-xl text-xs font-black tracking-wide uppercase transition duration-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-image"></i> Скачать всю карусель (ZIP)
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400 text-center"><i class="fa-solid fa-circle-info mr-1"></i>Изображения сохраняются в исходном 4:5 качестве 1080x1350 пикселей.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Right Panel: Real-time Device Mockup & Slide Rendering Area -->
+    <section class="w-full lg:w-1/2 bg-slate-950 flex flex-col items-center justify-center p-6 lg:p-12 overflow-y-auto">
+        <div class="w-full max-w-[420px] space-y-4 font-inter">
+            
+            <!-- Instagram Header Preview (Contextual realism) -->
+            <div class="flex items-center justify-between px-2 text-slate-300 text-xs">
+                <div class="flex items-center space-x-2">
+                    <div id="insta-expert-avatar" class="w-8 h-8 rounded-full bg-slate-800 border-2 border-amber-500 flex items-center justify-center overflow-hidden">
+                        <!-- Default Brand Skyline Icon as avatar -->
+                        <svg class="w-5 h-5 text-amber-500 animate-skyline" viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 10 45 L 35 45 C 38 45 38 30 43 30 C 48 30 48 45 53 45 C 58 45 58 20 63 20 C 68 20 68 45 73 45 C 78 45 78 12 84 12 C 90 12 90 45 96 45 C 102 45 102 5 109 5 C 116 5 116 45 122 45 C 128 45 128 25 133 25 C 138 25 138 45 143 45 L 190 45" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span id="insta-brand-label" class="font-bold block text-slate-200">ГОРИЗОНТ</span>
+                        <span id="insta-sub-label" class="text-[10px] text-slate-400">ЦЕНТР НЕДВИЖИМОСТИ</span>
+                    </div>
+                </div>
+                <button class="hover:text-white transition"><i class="fa-solid fa-ellipsis-vertical text-lg"></i></button>
+            </div>
+
+            <!-- 4:5 Active Rendering Board -->
+            <div class="relative shadow-2xl rounded-2xl overflow-hidden group">
+                <!-- Main visible slides frame -->
+                <div id="slide-preview-container" class="instagram-slide-ratio w-full relative transition-all duration-300">
+                    
+                    <!-- Grid background canvas lines decoration -->
+                    <div id="grid-lines-decor" class="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                    
+                    <!-- Dynamic Glowing blobs behind content card -->
+                    <div id="glow-blob-1" class="absolute top-1/4 left-1/4 w-48 h-48 rounded-full blur-[80px] pointer-events-none transition-all duration-500"></div>
+                    <div id="glow-blob-2" class="absolute bottom-1/4 right-1/4 w-48 h-48 rounded-full blur-[80px] pointer-events-none transition-all duration-500"></div>
+
+                    <!-- Slide Content Shell -->
+                    <div class="absolute inset-0 p-8 flex flex-col justify-between z-10">
+                        
+                        <!-- Top header of the slide (Brand logo and name) -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2.5">
+                                <div id="slide-brand-logo" class="w-10 h-7 flex items-center justify-center overflow-hidden">
+                                    <!-- Embedded high fidelity Vector SVG Skyline matching 'ГОРИЗОНТ' logo exactly -->
+                                    <svg class="w-full h-full" viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M 10 45 L 35 45 C 38 45 38 30 43 30 C 48 30 48 45 53 45 C 58 45 58 20 63 20 C 68 20 68 45 73 45 L 190 45" />
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span id="slide-brand-name" class="text-xs font-black tracking-widest uppercase text-slate-200">ГОРИЗОНТ</span>
+                                    <span id="slide-brand-subname" class="text-[7px] tracking-wider text-slate-400 font-bold uppercase">ЦЕНТР НЕДВИЖИМОСТИ</span>
+                                </div>
+                            </div>
+                            <span id="slide-badge" class="text-[10px] bg-white/10 border border-white/10 text-slate-300 px-2.5 py-1 rounded-full font-bold">1 / 9</span>
+                        </div>
+
+                        <!-- Central Main message structure (Changes dynamically based on type) -->
+                        <div id="slide-body-structure" class="my-auto flex flex-col justify-center space-y-5">
+                            <!-- Injected Dynamically by JS -->
+                        </div>
+
+                        <!-- Footer indicator and action swipe call -->
+                        <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                            <div class="flex items-center space-x-1.5" id="slide-preview-dots">
+                                <!-- Dots generated dynamically -->
+                            </div>
+                            <span id="swipe-action-label" class="text-[10px] font-bold tracking-widest uppercase text-slate-400 flex items-center gap-1.5 animate-pulse">
+                                Листайте дальше <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Hover Slide Navigation Overlays -->
+                <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-20 shadow-lg border border-slate-700/50">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-20 shadow-lg border border-slate-700/50">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Instagram Bottom Bar mockup (Realism) -->
+            <div class="flex items-center justify-between px-2 text-slate-400">
+                <div class="flex items-center space-x-4 text-xl">
+                    <button class="hover:text-rose-500 transition"><i class="fa-regular fa-heart"></i></button>
+                    <button class="hover:text-blue-400 transition"><i class="fa-regular fa-comment"></i></button>
+                    <button class="hover:text-emerald-400 transition"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <button class="text-xl hover:text-white transition"><i class="fa-regular fa-bookmark"></i></button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Custom custom toast popup (instead of alert) -->
+<div id="toast-notification" class="fixed bottom-6 right-6 bg-slate-950 border border-slate-800 text-slate-100 px-5 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 max-w-sm flex items-center space-x-3 pointer-events-none">
+    <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg shrink-0" id="toast-icon-box">
+        <i class="fa-solid fa-circle-check text-lg"></i>
+    </div>
+    <div>
+        <h4 id="toast-title" class="font-bold text-xs text-white">Успешно!</h4>
+        <p id="toast-message" class="text-[11px] text-slate-400 mt-0.5">Действие выполнено успешно.</p>
+    </div>
+</div>
+
+<script>
+    // State Variables
+    let currentSlideIndex = 0;
+    let activeTab = 'content';
+    let brandLogoBase64 = null;
+    let expertFaceBase64 = null;
+
+    // Gemini API Configuration
+    const apiKey = ""; // Runtime automatically provisions key
+
+    // Exponential Backoff Fetch Helper for Gemini API - обращается к серверному /api/gemini
+    async function callGeminiApi(payload) {
+        // Используем серверный прокси вместо прямого обращения к Gemini
+        // Это позволяет защитить API ключ
+        const url = '/api/gemini';
+        let delay = 1000;
+        for (let i = 0; i < 5; i++) {
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (response.ok) {
+                    return await response.json();
+                }
+            } catch (error) {
+                // Suppressed retry logs as instructed
+            }
+            await new Promise(resolve => setTimeout(resolve, delay));
+            delay *= 2;
+        }
+        throw new Error("Не удалось подключиться к ИИ. Проверьте сеть или попробуйте еще раз.");
+    }
+
+    // Design Themes Presets - Extended with new trendy variants (Neon, Warm Sand, Minimal Industrial)
+    const themes = [
+        {
+            id: 'gorizont-premium',
+            name: 'Горизонт Премиум',
+            bg: 'linear-gradient(135deg, #2b354a 0%, #151b27 100%)', // Elegant Slate-Blue matching Logo Background
+            textColor: '#ffffff',
+            subColor: '#cbd5e1', // Slate-300
+            accentColor: '#fbbf24', // Premium Gold Accents
+            secondaryAccent: '#f43f5e',
+            cardBg: 'rgba(30, 41, 59, 0.45)',
+            glow1: 'rgba(251, 191, 36, 0.12)',
+            glow2: 'rgba(244, 63, 94, 0.08)',
+            borderStyle: '1px solid rgba(255, 255, 255, 0.08)'
+        },
+        {
+            id: 'contrast-light',
+            name: 'Контрастный Светлый',
+            bg: '#ffffff', // Clean white background
+            textColor: '#000000', // Pitch black text
+            subColor: '#4b5563', // Gray-600
+            accentColor: '#dc2626', // Bright contrast red
+            secondaryAccent: '#1f2937', // Gray-800
+            cardBg: 'rgba(249, 250, 251, 0.85)', // Light gray card backdrop
+            glow1: 'rgba(0, 0, 0, 0.03)',
+            glow2: 'rgba(220, 38, 38, 0.03)',
+            borderStyle: '1px solid rgba(0, 0, 0, 0.08)'
+        },
+        {
+            id: 'deep-black',
+            name: 'Глубокий Черный',
+            bg: '#000000', // Absolute black background
+            textColor: '#ffffff', // White text
+            subColor: '#9ca3af', // Gray-400
+            accentColor: '#ffffff', // White logo/accent details
+            secondaryAccent: '#374151', // Gray-700
+            cardBg: 'rgba(17, 24, 39, 0.9)', // Gray-900 card backdrop
+            glow1: 'rgba(255, 255, 255, 0.05)',
+            glow2: 'rgba(255, 255, 255, 0.02)',
+            borderStyle: '1px solid rgba(255, 255, 255, 0.15)'
+        },
+        {
+            id: 'neon-cyber',
+            name: 'Неоновый Питер (Трендовый)',
+            bg: 'linear-gradient(135deg, #0f051d 0%, #05020a 100%)',
+            textColor: '#ffffff',
+            subColor: '#d8b4fe', // Light Purple
+            accentColor: '#f43f5e', // Hot Pink
+            secondaryAccent: '#06b6d4', // Neon Cyan
+            cardBg: 'rgba(15, 5, 29, 0.65)',
+            glow1: 'rgba(244, 63, 94, 0.18)',
+            glow2: 'rgba(6, 182, 212, 0.15)',
+            borderStyle: '1px solid rgba(216, 180, 254, 0.15)'
+        },
+        {
+            id: 'warm-sand',
+            name: 'Мягкий Беж (Премиальный)',
+            bg: 'linear-gradient(135deg, #fdfbf7 0%, #eef0eb 100%)',
+            textColor: '#2d241e', // Dark Brown Warm
+            subColor: '#6e5e53', // Sand Gray
+            accentColor: '#b45309', // Warm Amber
+            secondaryAccent: '#1e3a8a', // Dark Navy Accent
+            cardBg: 'rgba(253, 251, 247, 0.75)',
+            glow1: 'rgba(180, 83, 9, 0.04)',
+            glow2: 'rgba(30, 58, 138, 0.03)',
+            borderStyle: '1px solid rgba(45, 36, 30, 0.08)'
+        },
+        {
+            id: 'industrial-gray',
+            name: 'Минималистичный Серый',
+            bg: 'linear-gradient(135deg, #1f2937 0%, #111827 100%)',
+            textColor: '#f9fafb',
+            subColor: '#9ca3af',
+            accentColor: '#e5e7eb', // Silver
+            secondaryAccent: '#374151',
+            cardBg: 'rgba(31, 41, 55, 0.5)',
+            glow1: 'rgba(255, 255, 255, 0.02)',
+            glow2: 'rgba(0, 0, 0, 0.2)',
+            borderStyle: '1px solid rgba(255, 255, 255, 0.08)'
+        }
+    ];
+
+    let currentTheme = themes[0]; // Default is Gorizont Premium
+
+    // LocalStorage keys для сохранения данных
+    const STORAGE_KEYS = {
+        slides: 'carousel_slides',
+        theme: 'carousel_theme',
+        brandName: 'carousel_brandName',
+        expertName: 'carousel_expertName',
+        brandFont: 'carousel_brandFont',
+        sloganFont: 'carousel_sloganFont',
+        brandColor: 'carousel_brandColor',
+        sloganColor: 'carousel_sloganColor',
+        headerFont: 'carousel_headerFont',
+        bodyFont: 'carousel_bodyFont',
+        currentSlideIndex: 'carousel_currentSlideIndex',
+        logoBase64: 'carousel_logoBase64',
+        expertFaceBase64: 'carousel_expertFaceBase64'
+    };
+
+    // Функция для сохранения состояния в localStorage
+    function saveToLocalStorage() {
+        try {
+            localStorage.setItem(STORAGE_KEYS.slides, JSON.stringify(slides));
+            localStorage.setItem(STORAGE_KEYS.theme, currentTheme.id);
+            localStorage.setItem(STORAGE_KEYS.currentSlideIndex, currentSlideIndex);
+            localStorage.setItem(STORAGE_KEYS.brandName, document.getElementById('brand-name-input').value);
+            localStorage.setItem(STORAGE_KEYS.expertName, document.getElementById('expert-name-input').value);
+            localStorage.setItem(STORAGE_KEYS.brandFont, document.getElementById('font-brand-select').value);
+            localStorage.setItem(STORAGE_KEYS.sloganFont, document.getElementById('font-slogan-select').value);
+            localStorage.setItem(STORAGE_KEYS.brandColor, document.getElementById('color-brand-input').value);
+            localStorage.setItem(STORAGE_KEYS.sloganColor, document.getElementById('color-slogan-input').value);
+            localStorage.setItem(STORAGE_KEYS.headerFont, document.getElementById('font-header-select').value);
+            localStorage.setItem(STORAGE_KEYS.bodyFont, document.getElementById('font-body-select').value);
+            if (brandLogoBase64) localStorage.setItem(STORAGE_KEYS.logoBase64, brandLogoBase64);
+            if (expertFaceBase64) localStorage.setItem(STORAGE_KEYS.expertFaceBase64, expertFaceBase64);
+        } catch (e) {
+            console.warn('LocalStorage save failed:', e);
+        }
+    }
+
+    // Функция для загрузки состояния из localStorage
+    function loadFromLocalStorage() {
+        try {
+            // Загружаем слайды
+            const savedSlides = localStorage.getItem(STORAGE_KEYS.slides);
+            if (savedSlides) {
+                slides = JSON.parse(savedSlides);
+            }
+
+            // Загружаем тему
+            const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+            if (savedTheme) {
+                currentTheme = themes.find(t => t.id === savedTheme) || themes[0];
+            }
+
+            // Загружаем текущий индекс слайда
+            const savedIndex = localStorage.getItem(STORAGE_KEYS.currentSlideIndex);
+            if (savedIndex) {
+                currentSlideIndex = parseInt(savedIndex, 10) || 0;
+            }
+
+            // Загружаем бренд-настройки
+            const brandName = localStorage.getItem(STORAGE_KEYS.brandName);
+            if (brandName) document.getElementById('brand-name-input').value = brandName;
+
+            const expertName = localStorage.getItem(STORAGE_KEYS.expertName);
+            if (expertName) document.getElementById('expert-name-input').value = expertName;
+
+            const brandFont = localStorage.getItem(STORAGE_KEYS.brandFont);
+            if (brandFont) document.getElementById('font-brand-select').value = brandFont;
+
+            const sloganFont = localStorage.getItem(STORAGE_KEYS.sloganFont);
+            if (sloganFont) document.getElementById('font-slogan-select').value = sloganFont;
+
+            const brandColor = localStorage.getItem(STORAGE_KEYS.brandColor);
+            if (brandColor) document.getElementById('color-brand-input').value = brandColor;
+
+            const sloganColor = localStorage.getItem(STORAGE_KEYS.sloganColor);
+            if (sloganColor) document.getElementById('color-slogan-input').value = sloganColor;
+
+            const headerFont = localStorage.getItem(STORAGE_KEYS.headerFont);
+            if (headerFont) document.getElementById('font-header-select').value = headerFont;
+
+            const bodyFont = localStorage.getItem(STORAGE_KEYS.bodyFont);
+            if (bodyFont) document.getElementById('font-body-select').value = bodyFont;
+
+            // Загружаем изображения
+            const logo = localStorage.getItem(STORAGE_KEYS.logoBase64);
+            if (logo) brandLogoBase64 = logo;
+
+            const expertFace = localStorage.getItem(STORAGE_KEYS.expertFaceBase64);
+            if (expertFace) expertFaceBase64 = expertFace;
+        } catch (e) {
+            console.warn('LocalStorage load failed:', e);
+        }
+    }
+
+    // Initial Slides Dataset (Pre-loaded with the family mortgage 2026 data)
+    let slides = [
+        {
+            id: 1,
+            layout: 'cover',
+            header: '🚨 СЕМЕЙНАЯ ИПОТЕКА 6%: Всё?',
+            body: 'Что изменится в СПБ и ЛО с 1 июля 2026.\n\nКому повезет, а кто переплатит миллионы?',
+            accentWas: '6%',
+            accentWill: '8%-12%',
+            badge: 'АКТУАЛЬНО 2026'
+        },
+        {
+            id: 2,
+            layout: 'standard',
+            header: 'Единой ставки больше не будет',
+            body: 'Минфин и ЦБ официально подтвердили масштабную реформу программы. С 1 июля условия разделят по группам.\n\nКому повезет, а кто переплатит миллионы? Листайте дальше →',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        },
+        {
+            id: 3,
+            layout: 'highlight',
+            header: '👶 Сценарий 1: У вас один ребенок до 6 лет',
+            body: 'Для вас ставка 6% вырастет. Прогноз экспертов: до 8% – 12%.\n\nЧто это значит? Ежемесячный платеж в СПб может подскочить на 15-20 тысяч рублей.',
+            accentWas: '6%',
+            accentWill: '10%',
+            badge: ''
+        },
+        {
+            id: 4,
+            layout: 'standard',
+            header: '👨‍👩‍👧‍👦 Сценарий 2: Многодетные семьи (3+ детей)',
+            body: 'Для вас новости хорошие! Ставку могут снизить до 4%.\n\nПлюс сохраняется субсидия 450 000 рублей от государства на погашение долга.',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        },
+        {
+            id: 5,
+            layout: 'standard',
+            header: 'Ставку 6% заберут не у всех, но...',
+            body: '...условия для семей с двумя детьми (до 18 лет) пока обсуждаются. Сценарии разные: от сохранения 6% до повышения до 8%. Стабильности нет.',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        },
+        {
+            id: 6,
+            layout: 'checklist',
+            header: '🛑 Гайки закручивают: новые проверки',
+            body: 'С 1 июля вступают в силу жесткие проверки от банков:\n\n• Борьба с «фиктивными разводами»: проверят общую прописку родителей и детей.\n• Строгий отсев заемщиков с высокой долговой нагрузкой.',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        },
+        {
+            id: 7,
+            layout: 'standard',
+            header: '⌛ Главный риск июня — лимиты',
+            body: 'Перед реформой начнется колоссальный ажиотаж. Опыт прошлых лет показывает:\n\nБанки досрочно закроют выдачи из-за исчерпания госсубсидий уже в середине июня.',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        },
+        {
+            id: 8,
+            layout: 'checklist',
+            header: '📋 План действий для семей:',
+            body: '1️⃣ Если у вас 1 ребенок: Получайте одобрение сейчас и выходите на сделку строго до 30 июня.\n2️⃣ Если многодетные: Ждите 1 июля, ставка может стать выгоднее.\n3️⃣ Двое детей: Фиксируем 6% прямо сейчас — условия могут ухудшить.',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        },
+        {
+            id: 9,
+            layout: 'standard',
+            header: '🔑 А если нет детей?',
+            body: 'Для вас классическая ипотека сейчас неподъемна.\n\nВыход: Рассрочки от застройщиков СПб «до ввода дома». Вы вносите минимальный взнос и «пережидаете» высокую ключевую ставку ЦБ, чтобы потом рефинансироваться.',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        },
+        {
+            id: 10,
+            layout: 'cta',
+            header: 'Не упускайте свои 6%',
+            body: 'Напишите «6%» нам в Директ прямо сейчас.\n\nПроверим вашу долговую нагрузку, поможем собрать документы и успеть зафиксировать 6% до июньского коллапса.',
+            accentWas: '',
+            accentWill: '',
+            badge: ''
+        }
+    ];
+
+    // Startup initialization
+    window.onload = function() {
+        loadFromLocalStorage(); // Загружаем сохраненные данные
+        renderThemeOptions();
+        renderSlideSelector();
+        loadActiveSlideInEditor();
+        updateDesign();
+        updateBranding(); // Load initial brand fonts and colors
+    };
+
+    // Tab Switching
+    function switchTab(tab) {
+        activeTab = tab;
+        const contentBtn = document.getElementById('tab-content-btn');
+        const designBtn = document.getElementById('tab-design-btn');
+        const aiBtn = document.getElementById('tab-ai-btn');
+        
+        const contentTab = document.getElementById('tab-content');
+        const designTab = document.getElementById('tab-design');
+        const aiTab = document.getElementById('tab-ai');
+
+        // Reset classes
+        contentBtn.className = "py-2.5 px-1 border-b-2 border-transparent text-slate-400 hover:text-white font-medium text-sm transition-all flex items-center gap-2 shrink-0";
+        designBtn.className = "py-2.5 px-1 border-b-2 border-transparent text-slate-400 hover:text-white font-medium text-sm transition-all flex items-center gap-2 shrink-0";
+        aiBtn.className = "py-2.5 px-1 border-b-2 border-transparent text-violet-400/80 hover:text-violet-300 font-medium text-sm transition-all flex items-center gap-2 shrink-0";
+        
+        contentTab.classList.add('hidden');
+        designTab.classList.add('hidden');
+        aiTab.classList.add('hidden');
+
+        if (tab === 'content') {
+            contentBtn.className = "py-2.5 px-1 border-b-2 border-rose-500 text-rose-500 font-semibold text-sm transition-all flex items-center gap-2 shrink-0";
+            contentTab.classList.remove('hidden');
+        } else if (tab === 'design') {
+            designBtn.className = "py-2.5 px-1 border-b-2 border-rose-500 text-rose-500 font-semibold text-sm transition-all flex items-center gap-2 shrink-0";
+            designTab.classList.remove('hidden');
+        } else if (tab === 'ai') {
+            aiBtn.className = "py-2.5 px-1 border-b-2 border-violet-500 text-violet-400 font-semibold text-sm transition-all flex items-center gap-2 shrink-0";
+            aiTab.classList.remove('hidden');
+        }
+    }
+
+    // Render slide selector grid items
+    function renderSlideSelector() {
+        const grid = document.getElementById('slide-selector-grid');
+        grid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+            const btn = document.createElement('button');
+            btn.onclick = () => selectSlide(idx);
+            btn.className = `py-2.5 text-center rounded-xl text-xs font-bold border transition duration-150 ${idx === currentSlideIndex ? 'bg-amber-500 border-amber-500 text-slate-950 shadow-lg shadow-amber-500/25' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}`;
+            btn.innerText = idx + 1;
+            grid.appendChild(btn);
+        });
+    }
+
+    // Render Quick Palette Choices
+    function renderThemeOptions() {
+        const grid = document.getElementById('theme-presets-grid');
+        grid.innerHTML = '';
+        themes.forEach(theme => {
+            const card = document.createElement('button');
+            card.onclick = () => selectTheme(theme.id);
+            card.className = `p-3.5 rounded-xl border text-left transition-all relative overflow-hidden ${currentTheme.id === theme.id ? 'border-amber-500 ring-2 ring-amber-500/20' : 'border-slate-800 bg-slate-950/40 hover:border-slate-700'}`;
+            
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-200">${theme.name}</span>
+                    <div class="flex space-x-1">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${theme.accentColor}"></span>
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${theme.secondaryAccent}"></span>
+                    </div>
+                </div>
+                <div class="h-1.5 w-full rounded-full" style="background: ${theme.bg}"></div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // Select active theme preset
+    function selectTheme(themeId) {
+        currentTheme = themes.find(t => t.id === themeId);
+        
+        // Automatically align brand settings with selected theme for premium coherence
+        if (currentTheme.id === 'contrast-light') {
+            document.getElementById('color-brand-input').value = '#000000';
+            document.getElementById('color-slogan-input').value = '#4b5563';
+        } else if (currentTheme.id === 'warm-sand') {
+            document.getElementById('color-brand-input').value = '#2d241e';
+            document.getElementById('color-slogan-input').value = '#6e5e53';
+        } else if (currentTheme.id === 'gorizont-premium') {
+            document.getElementById('color-brand-input').value = '#ffffff';
+            document.getElementById('color-slogan-input').value = '#cbd5e1';
+        } else {
+            document.getElementById('color-brand-input').value = '#ffffff';
+            document.getElementById('color-slogan-input').value = '#9ca3af';
+        }
+
+        saveToLocalStorage(); // Сохраняем выбранную тему
+        renderThemeOptions();
+        updateBranding();
+        updateDesign();
+        showToast('Палитра изменена', `Тема "${currentTheme.name}" успешно применена.`);
+    }
+
+    // Change slide selector state
+    function selectSlide(idx) {
+        currentSlideIndex = idx;
+        saveToLocalStorage(); // Сохраняем текущий индекс слайда
+        renderSlideSelector();
+        loadActiveSlideInEditor();
+        renderActiveSlidePreview();
+    }
+
+    function prevSlide() {
+        if (currentSlideIndex > 0) {
+            selectSlide(currentSlideIndex - 1);
+        } else {
+            selectSlide(slides.length - 1);
+        }
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < slides.length - 1) {
+            selectSlide(currentSlideIndex + 1);
+        } else {
+            selectSlide(0);
+        }
+    }
+
+    // Load active slide settings to side controls
+    function loadActiveSlideInEditor() {
+        const slide = slides[currentSlideIndex];
+        document.getElementById('editor-slide-title').innerText = `Слайд ${slide.id}: ${slide.layout === 'cover' ? 'Обложка' : 'Содержимое'}`;
+        document.getElementById('editor-layout-badge').innerText = slide.layout;
+        document.getElementById('slide-layout-select').value = slide.layout;
+        document.getElementById('slide-header-input').value = slide.header;
+        document.getElementById('slide-body-input').value = slide.body;
+
+        const accentContainer = document.getElementById('accent-data-container');
+        const badgeContainer = document.getElementById('badge-data-container');
+        
+        if (slide.layout === 'highlight' || slide.layout === 'cover') {
+            accentContainer.classList.remove('hidden');
+            document.getElementById('slide-accent-was').value = slide.accentWas || '6%';
+            document.getElementById('slide-accent-will').value = slide.accentWill || '10%';
+        } else {
+            accentContainer.classList.add('hidden');
+        }
+
+        if (slide.layout === 'cover') {
+            badgeContainer.classList.remove('hidden');
+            document.getElementById('slide-badge-text').value = slide.badge || 'АКТУАЛЬНО 2026';
+        } else {
+            badgeContainer.classList.add('hidden');
+        }
+    }
+
+    // Update active slide layout style
+    function updateSlideLayout() {
+        const layout = document.getElementById('slide-layout-select').value;
+        slides[currentSlideIndex].layout = layout;
+        saveToLocalStorage(); // Сохраняем при изменении макета
+        loadActiveSlideInEditor();
+        renderActiveSlidePreview();
+    }
+
+    // Live update slide text on input trigger
+    function updateSlideContent() {
+        const slide = slides[currentSlideIndex];
+        slide.header = document.getElementById('slide-header-input').value;
+        slide.body = document.getElementById('slide-body-input').value;
+        
+        if (slide.layout === 'highlight' || slide.layout === 'cover') {
+            slide.accentWas = document.getElementById('slide-accent-was').value;
+            slide.accentWill = document.getElementById('slide-accent-will').value;
+        }
+
+        if (slide.layout === 'cover') {
+            slide.badge = document.getElementById('slide-badge-text').value;
+        }
+
+        saveToLocalStorage(); // Сохраняем после изменения
+        renderActiveSlidePreview();
+    }
+
+    // Personal brand updater (Enhanced with fonts and colors)
+    function updateBranding() {
+        const brandName = document.getElementById('brand-name-input').value;
+        const expertName = document.getElementById('expert-name-input').value;
+
+        // Custom Fonts & Colors retrieved
+        const brandFont = document.getElementById('font-brand-select').value;
+        const sloganFont = document.getElementById('font-slogan-select').value;
+        const brandColor = document.getElementById('color-brand-input').value;
+        const sloganColor = document.getElementById('color-slogan-input').value;
+
+        // Display selected color hex values in UI
+        document.getElementById('color-brand-hex').innerText = brandColor;
+        document.getElementById('color-slogan-hex').innerText = sloganColor;
+
+        // Render to preview mockup device shell
+        document.getElementById('insta-brand-label').innerText = brandName;
+        document.getElementById('insta-sub-label').innerText = expertName;
+        
+        // Apply custom brand styles directly to preview mockup elements
+        const slideBrandNameEl = document.getElementById('slide-brand-name');
+        const slideBrandSubnameEl = document.getElementById('slide-brand-subname');
+
+        slideBrandNameEl.innerText = brandName;
+        slideBrandNameEl.style.fontFamily = brandFont;
+        slideBrandNameEl.style.color = brandColor;
+
+        slideBrandSubnameEl.innerText = expertName;
+        slideBrandSubnameEl.style.fontFamily = sloganFont;
+        slideBrandSubnameEl.style.color = sloganColor;
+
+        saveToLocalStorage(); // Сохраняем при изменении брендинга
+        renderActiveSlidePreview();
+    }
+
+    // Image upload handler (Logo or Face avatar)
+    function handleImageUpload(event, type) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const base64Data = e.target.result;
+            if (type === 'logo') {
+                brandLogoBase64 = base64Data;
+                showToast('Логотип обновлен', 'Новый логотип будет отображаться на слайдах.');
+            } else if (type === 'expert') {
+                expertFaceBase64 = base64Data;
+                showToast('Фото обновлено', 'Аватар эксперта успешно изменен.');
+            }
+            saveToLocalStorage(); // Сохраняем изображения
+            updateBranding();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Update structural layout styles on the mock board
+    function updateDesign() {
+        const board = document.getElementById('slide-preview-container');
+        const gridLines = document.getElementById('grid-lines-decor');
+        const toggleGrid = document.getElementById('toggle-grid-lines').checked;
+
+        // Apply Theme background colors/gradients
+        board.style.background = currentTheme.bg;
+        board.style.color = currentTheme.textColor;
+
+        // Set Custom Typography Selection
+        const headerFont = document.getElementById('font-header-select').value;
+        const bodyFont = document.getElementById('font-body-select').value;
+        board.style.setProperty('--font-header', headerFont);
+        board.style.setProperty('--font-body', bodyFont);
+
+        // Apply visual elements toggles
+        gridLines.style.display = toggleGrid ? 'block' : 'none';
+        
+        // Render dynamic neon accent blur blobs
+        document.getElementById('glow-blob-1').style.backgroundColor = currentTheme.glow1;
+        document.getElementById('glow-blob-2').style.backgroundColor = currentTheme.glow2;
+
+        saveToLocalStorage(); // Сохраняем настройки дизайна
+        renderActiveSlidePreview();
+    }
+
+    // Build and inject HTML code dynamically into mock container
+    function renderActiveSlidePreview() {
+        const slide = slides[currentSlideIndex];
+        const container = document.getElementById('slide-body-structure');
+        const badge = document.getElementById('slide-badge');
+        const actionLabel = document.getElementById('swipe-action-label');
+        const dotsContainer = document.getElementById('slide-preview-dots');
+        
+        // Update top-right slide sequence counter
+        badge.innerText = `${slide.id} / ${slides.length}`;
+        
+        // Set dynamic colors for labels based on theme
+        badge.style.color = currentTheme.subColor;
+        badge.style.borderColor = currentTheme.id === 'contrast-light' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.12)';
+
+        // Match Brand Logo coloring to active theme and visibility toggle
+        const logoWrapper = document.getElementById('slide-brand-logo');
+        const showLogo = document.getElementById('toggle-slide-logo').checked;
+        const brandColor = document.getElementById('color-brand-input').value;
+        
+        if (!showLogo) {
+            logoWrapper.classList.add('hidden');
+        } else {
+            logoWrapper.classList.remove('hidden');
+            if (brandLogoBase64) {
+                logoWrapper.innerHTML = `<img src="${brandLogoBase64}" class="w-full h-full object-contain">`;
+            } else {
+                // Default "ГОРИЗОНТ" Skyline logo with user specified brand color
+                logoWrapper.innerHTML = `
+                    <svg class="w-full h-full" viewBox="0 0 200 80" fill="none" stroke="${brandColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 10 45 L 35 45 C 38 45 38 30 43 30 C 48 30 48 45 53 45 C 58 45 58 20 63 20 C 68 20 68 45 73 45 L 190 45" />
+                    </svg>
+                `;
+            }
+        }
+
+        // Apply same dynamic coloring inside Instagram Header mockup
+        const topLogoSvg = document.querySelector('#insta-expert-avatar svg');
+        if (topLogoSvg && !expertFaceBase64) {
+            topLogoSvg.style.color = brandColor;
+        }
+
+        // Update expert top avatar state
+        const avatarWrapper = document.getElementById('insta-expert-avatar');
+        if (expertFaceBase64) {
+            avatarWrapper.innerHTML = `<img src="${expertFaceBase64}" class="w-full h-full object-cover">`;
+        }
+
+        // Update indicators/action labels
+        if (slide.id === slides.length) {
+            actionLabel.innerHTML = `Напишите в Директ <i class="fa-solid fa-paper-plane"></i>`;
+            actionLabel.style.color = currentTheme.id === 'contrast-light' ? '#dc2626' : currentTheme.accentColor;
+        } else {
+            actionLabel.innerHTML = `Листайте дальше <i class="fa-solid fa-arrow-right"></i>`;
+            actionLabel.style.color = currentTheme.subColor;
+        }
+
+        // Render carousel dot indicators
+        const showDots = document.getElementById('toggle-swipe-dots').checked;
+        dotsContainer.innerHTML = '';
+        if (showDots) {
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.className = `h-1.5 rounded-full transition-all duration-300 ${idx === currentSlideIndex ? 'w-4' : 'w-1.5'}`;
+                dot.style.backgroundColor = idx === currentSlideIndex ? currentTheme.accentColor : (currentTheme.id === 'contrast-light' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(255, 255, 255, 0.2)');
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        // Render card backdrop style depending on setting checkbox
+        const showGlass = document.getElementById('toggle-card-glass').checked;
+        const cardStyle = showGlass ? 
+            `background-color: ${currentTheme.cardBg}; backdrop-filter: blur(16px); border: ${currentTheme.borderStyle};` : 
+            'background-color: transparent; border: none;';
+
+        const headerFontFamily = document.getElementById('font-header-select').value;
+        const bodyFontFamily = document.getElementById('font-body-select').value;
+
+        // Layout injection logic
+        container.innerHTML = '';
+
+        // Dynamic text and line-decoration coloring
+        const textDefaultColor = currentTheme.textColor;
+        const textSecondaryColor = currentTheme.subColor;
+        const customLineDecoration = `border-left: 3px solid ${currentTheme.accentColor}; padding-left: 10px;`;
+
+        if (slide.layout === 'cover') {
+            container.innerHTML = `
+                <div class="p-6 rounded-2xl relative transition-all duration-300 space-y-4" style="${cardStyle}">
+                    <span class="text-[10px] uppercase tracking-[0.25em] font-extrabold px-3 py-1 rounded-full text-white w-fit block" style="background: ${currentTheme.id === 'contrast-light' ? '#dc2626' : `linear-gradient(to right, ${currentTheme.accentColor}, ${currentTheme.secondaryAccent})`}">${slide.badge || 'АКТУАЛЬНО 2026'}</span>
+                    <h2 class="text-2xl md:text-3xl font-black tracking-tight leading-tight uppercase" style="font-family: ${headerFontFamily}; color: ${textDefaultColor};">
+                        ${formatText(slide.header)}
+                    </h2>
+                    <p class="text-[12px] leading-relaxed" style="font-family: ${bodyFontFamily}; color: ${textSecondaryColor};">
+                        ${formatText(slide.body)}
+                    </p>
+                    ${slide.accentWas && slide.accentWill ? `
+                    <div class="mt-4 flex items-center gap-4 bg-black/5 p-3 rounded-xl border ${currentTheme.id === 'contrast-light' ? 'border-black/10' : 'border-white/5 bg-black/35'} w-fit">
+                        <div>
+                            <span class="text-[9px] uppercase text-slate-400 block font-semibold">Ставка сейчас</span>
+                            <span class="text-lg font-bold" style="color: ${textDefaultColor}">${slide.accentWas}</span>
+                        </div>
+                        <i class="fa-solid fa-right-long text-slate-400"></i>
+                        <div>
+                            <span class="text-[9px] uppercase text-slate-400 block font-semibold">После 1 июля</span>
+                            <span class="text-lg font-bold" style="color: ${currentTheme.id === 'contrast-light' ? '#dc2626' : currentTheme.accentColor}">${slide.accentWill}</span>
+                        </div>
+                    </div>` : ''}
+                </div>
+            `;
+        } else if (slide.layout === 'standard') {
+            container.innerHTML = `
+                <div class="p-6 rounded-2xl transition-all duration-300 space-y-3.5" style="${cardStyle}">
+                    <h3 class="text-lg font-extrabold tracking-tight leading-snug uppercase" style="font-family: ${headerFontFamily}; color: ${textDefaultColor}; ${customLineDecoration}">
+                        ${formatText(slide.header)}
+                    </h3>
+                    <p class="text-[12px] leading-relaxed" style="font-family: ${bodyFontFamily}; color: ${textSecondaryColor};">
+                        ${formatText(slide.body)}
+                    </p>
+                </div>
+            `;
+        } else if (slide.layout === 'highlight') {
+            container.innerHTML = `
+                <div class="p-6 rounded-2xl transition-all duration-300 space-y-4" style="${cardStyle}">
+                    <h3 class="text-lg font-extrabold tracking-tight leading-snug uppercase" style="font-family: ${headerFontFamily}; color: ${textDefaultColor}">
+                        ${formatText(slide.header)}
+                    </h3>
+                    <p class="text-[11px] leading-relaxed" style="font-family: ${bodyFontFamily}; color: ${textSecondaryColor}">
+                        ${formatText(slide.body)}
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="p-3 rounded-xl border relative overflow-hidden ${currentTheme.id === 'contrast-light' ? 'bg-black/[0.02] border-black/10' : 'bg-black/25 border-white/5'}">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">Текущая ставка</span>
+                            <span class="text-xl font-black block mt-1" style="color: ${textDefaultColor}">${slide.accentWas}</span>
+                            <span class="text-[9px] text-emerald-600 mt-1 block font-medium"><i class="fa-solid fa-check mr-1"></i>Успейте сейчас</span>
+                        </div>
+                        <div class="p-3 rounded-xl border relative overflow-hidden ${currentTheme.id === 'contrast-light' ? 'bg-red-50 border-red-200' : 'bg-amber-500/10 border-amber-500/20'}">
+                            <span class="text-[9px] block uppercase font-bold ${currentTheme.id === 'contrast-light' ? 'text-red-800' : 'text-amber-200'}">С 1 июля</span>
+                            <span class="text-xl font-black block mt-1" style="color: ${currentTheme.id === 'contrast-light' ? '#dc2626' : currentTheme.accentColor}">${slide.accentWill}</span>
+                            <span class="text-[9px] mt-1 block font-medium ${currentTheme.id === 'contrast-light' ? 'text-red-600' : 'text-amber-400'}"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Прогноз роста</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else if (slide.layout === 'checklist') {
+            container.innerHTML = `
+                <div class="p-6 rounded-2xl transition-all duration-300 space-y-3.5" style="${cardStyle}">
+                    <h3 class="text-lg font-extrabold tracking-tight uppercase" style="font-family: ${headerFontFamily}; color: ${textDefaultColor}">
+                        ${formatText(slide.header)}
+                    </h3>
+                    <div class="text-[11px] leading-relaxed space-y-2" style="font-family: ${bodyFontFamily}; color: ${textSecondaryColor}">
+                        ${renderListMarkup(slide.body)}
+                    </div>
+                </div>
+            `;
+        } else if (slide.layout === 'cta') {
+            container.innerHTML = `
+                <div class="p-6 rounded-2xl transition-all duration-300 text-center space-y-4" style="${cardStyle}">
+                    <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center border ${currentTheme.id === 'contrast-light' ? 'bg-red-50 border-red-200 text-red-600' : 'bg-amber-500/20 border-amber-500/30 text-amber-500'}">
+                        <i class="fa-solid fa-paper-plane text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold tracking-tight uppercase" style="font-family: ${headerFontFamily}; color: ${textDefaultColor}">
+                        ${formatText(slide.header)}
+                    </h3>
+                    <p class="text-[11px] leading-relaxed" style="font-family: ${bodyFontFamily}; color: ${textSecondaryColor}">
+                        ${formatText(slide.body)}
+                    </p>
+                    <div class="font-extrabold text-xs inline-flex items-center gap-2 shadow-lg rounded-xl py-2.5 px-4 uppercase tracking-wider mx-auto ${currentTheme.id === 'contrast-light' ? 'bg-black text-white hover:bg-slate-900' : 'bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 hover:opacity-90'}">
+                        Написать «6%» в Директ <i class="fa-solid fa-circle-arrow-right"></i>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    // Clean string break-lines to HTML breaks
+    function formatText(str) {
+        if (!str) return '';
+        return str.replace(/\n/g, '<br>');
+    }
+
+    // Convert bullet lists into custom styled checklists
+    function renderListMarkup(str) {
+        if (!str) return '';
+        const items = str.split('\n');
+        return items.map(item => {
+            if (item.trim().startsWith('•') || item.trim().startsWith('-') || item.trim().startsWith('🛑') || item.trim().startsWith('✅')) {
+                const icon = item.trim().startsWith('🛑') ? 'fa-triangle-exclamation text-red-500' : 'fa-check text-emerald-500';
+                const cleanText = item.replace(/^[•\-🛑✅]\s*/, '');
+                return `<div class="flex items-start gap-2.5 my-1.5">
+                    <span class="shrink-0 w-4 h-4 rounded-full flex items-center justify-center bg-black/5 border border-black/10 text-[8px] mt-0.5 ${currentTheme.id === 'contrast-light' ? 'bg-black/[0.02]' : 'bg-white/5 border-white/10'}"><i class="fa-solid ${icon}"></i></span>
+                    <p class="text-left font-medium" style="color: ${currentTheme.textColor}">${cleanText}</p>
+                </div>`;
+            }
+            if (item.trim().match(/^\d+/)) {
+                return `<div class="p-2.5 rounded-xl border my-2 text-left ${currentTheme.id === 'contrast-light' ? 'bg-black/[0.02] border-black/10' : 'bg-black/15 border-white/5'}">
+                    <p>${item}</p>
+                </div>`;
+            }
+            return item ? `<p class="my-1 text-left">${item}</p>` : '';
+        }).join('');
+    }
+
+    // AI Feature 1: Pre-set Text Fill-in
+    function applyAiPreset(text) {
+        document.getElementById('ai-topic-input').value = text;
+    }
+
+    // AI Feature 2: Generate whole Carousel (Slides Structure)
+    async function aiGenerateCarousel() {
+        const topic = document.getElementById('ai-topic-input').value.trim();
+        if (!topic) {
+            showToast('Укажите тему', 'Пожалуйста, введите тему для генерации.', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('ai-generate-btn');
+        const originalHtml = btn.innerHTML;
+        
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Пишем сценарий ИИ...`;
+        showToast('ИИ работает', 'Создаем структуру продающей карусели для СПБ...');
+
+        const systemPrompt = "Ты — профессиональный ИИ-копирайтер в сфере недвижимости Санкт-Петербурга. Твоя цель — генерировать увлекательные и продающие структуры каруселей для Instagram. Слайды должны содержать лаконичные цепляющие тексты, адаптированные под формат 4:5.";
+        const userPrompt = `Создай подробную структуру слайдов для карусели в Instagram на тему: "${topic}". 
+Возвращай структуру строго в формате JSON, содержащую массив объектов "slides".
+Обязательно используй типы макетов ("layout"): "cover" (для 1-го слайда), "standard", "highlight", "checklist", "cta" (для последнего слайда).
+Сгенерируй ровно от 8 до 10 слайдов. 
+Поля для слайда: 
+- "layout": (один из: "cover", "standard", "highlight", "checklist", "cta")
+- "header": (короткий броский заголовок)
+- "body": (текст с короткими абзацами или списком • если это checklist)
+- "accentWas": (заполнить только для highlight/cover, например "6%" или "До")
+- "accentWill": (заполнить только для highlight/cover, например "12%" или "После")`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: "OBJECT",
+                    properties: {
+                        slides: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    layout: { type: "STRING", enum: ["cover", "standard", "highlight", "checklist", "cta"] },
+                                    header: { type: "STRING" },
+                                    body: { type: "STRING" },
+                                    accentWas: { type: "STRING" },
+                                    accentWill: { type: "STRING" }
+                                },
+                                required: ["layout", "header", "body"]
+                            }
+                        }
+                    },
+                    required: ["slides"]
+                }
+            }
+        };
+
+        try {
+            const data = await callGeminiApi(payload);
+            const textResponse = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!textResponse) throw new Error("ИИ вернул пустой ответ");
+
+            const parsed = JSON.parse(textResponse);
+            if (parsed && parsed.slides && parsed.slides.length > 0) {
+                // Map generated slides adding unique IDs
+                slides = parsed.slides.map((s, idx) => ({
+                    id: idx + 1,
+                    layout: s.layout,
+                    header: s.header,
+                    body: s.body,
+                    accentWas: s.accentWas || "",
+                    accentWill: s.accentWill || ""
+                }));
+
+                currentSlideIndex = 0;
+                renderSlideSelector();
+                loadActiveSlideInEditor();
+                updateDesign();
+                showToast('Готово!', `Карусель из ${slides.length} слайдов сгенерирована!`, 'success');
+                switchTab('content'); // Swich back to editor to let user adjust
+            } else {
+                throw new Error("Неверная структура JSON");
+            }
+        } catch (error) {
+            showToast('Ошибка ИИ', error.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+    }
+
+    // AI Feature 3: Refine single Field (Header or Body)
+    async function aiRefineField(fieldName) {
+        const slide = slides[currentSlideIndex];
+        const currentValue = fieldName === 'header' ? slide.header : slide.body;
+        
+        if (!currentValue.trim()) {
+            showToast('Пустое поле', 'Напишите хотя бы пару слов, чтобы ИИ мог их улучшить.', 'error');
+            return;
+        }
+
+        showToast('ИИ редактирует', 'Превращаем ваш текст в продающий шедевр...');
+
+        const userPrompt = `Ты — редактор соцсетей по недвижимости. Твоя задача — улучшить текст для слайда Instagram карусели.
+Сделай его более цепляющим, профессиональным и легким для чтения с телефона. Убери канцеляризмы и лишнюю воду.
+Оригинальный текст: "${currentValue}"
+Верни только улучшенный вариант текста и ничего больше. Не используй кавычки вокруг результата.`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }]
+        };
+
+        try {
+            const data = await callGeminiApi(payload);
+            const refinedText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (refinedText) {
+                if (fieldName === 'header') {
+                    slide.header = refinedText;
+                } else {
+                    slide.body = refinedText;
+                }
+                loadActiveSlideInEditor();
+                renderActiveSlidePreview();
+                showToast('Успешно улучшено!', 'ИИ обновил поле слайда.', 'success');
+            } else {
+                throw new Error("Пустой ответ от ИИ");
+            }
+        } catch (error) {
+            showToast('Ошибка ИИ', error.message, 'error');
+        }
+    }
+
+    // AI Feature 4: Generate Full Instagram Caption
+    async function aiGenerateCaption() {
+        const btn = document.getElementById('ai-caption-btn');
+        const originalHtml = btn.innerHTML;
+        
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Сочиняем пост...`;
+        showToast('ИИ пишет пост', 'Анализируем все слайды карусели для идеального капшена...');
+
+        // Compile slides content for context
+        const slidesContext = slides.map(s => `Слайд ${s.id} (${s.layout}):\nЗаголовок: ${s.header}\nОписание: ${s.body}`).join('\n\n');
+
+        const userPrompt = `Ты — элитный копирайтер для агентства недвижимости "ГОРИЗОНТ" в Санкт-Петербурге.
+На основе содержания слайдов карусели напиши длинный, вовлекающий, структурированный пост (подпись/капшн) для публикации в Instagram.
+
+Содержание карусели:
+${slidesContext}
+
+Требования к посту:
+1. Яркий интригующий лид-абзац.
+2. Подробно раскрой суть, разделяя текст на логические блоки с помощью абзацев и эмодзи.
+3. Добавь списки для улучшения читаемости.
+4. В конце обязательно сделай мощный призыв к действию (CTA): написать кодовое слово "6%" в Директ для бесплатного разбора и подбора новостроек.
+5. Подбери 10-15 релевантных хэштегов по недвижимости СПб.`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }]
+        };
+
+        try {
+            const data = await callGeminiApi(payload);
+            const caption = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (caption) {
+                const outputArea = document.getElementById('ai-caption-output');
+                const container = document.getElementById('ai-caption-container');
+                
+                outputArea.value = caption;
+                container.classList.remove('hidden');
+                
+                showToast('Пост готов!', 'Текст поста успешно сгенерирован ИИ ниже.', 'success');
+            } else {
+                throw new Error("Не удалось получить текст от ИИ.");
+            }
+        } catch (error) {
+            showToast('Ошибка ИИ', error.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+    }
+
+    // Helper: Secure copy to clipboard within frames
+    function copyCaptionToClipboard() {
+        const outputArea = document.getElementById('ai-caption-output');
+        outputArea.select();
+        outputArea.setSelectionRange(0, 99999); // Mobile compatibility
+
+        try {
+            // Safer execution mechanism inside iframe environments
+            document.execCommand('copy');
+            showToast('Скопировано!', 'Текст поста сохранен в буфер обмена.', 'success');
+        } catch (err) {
+            showToast('Не удалось скопировать', 'Пожалуйста, выделите текст и скопируйте вручную.', 'error');
+        }
+    }
+
+    // Single slide download trigger using html2canvas
+    function downloadActiveSlide() {
+        const previewEl = document.getElementById('slide-preview-container');
+        showToast('Формирование слайда', 'Подождите, сохраняем изображение высокого разрешения...');
+        
+        html2canvas(previewEl, {
+            scale: 3, // Upscale scale output to 1080x1350 for sharp Instagram screens
+            useCORS: true,
+            backgroundColor: null
+        }).then(canvas => {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `slide_horizon_${slides[currentSlideIndex].id}.png`;
+            link.href = dataUrl;
+            link.click();
+            showToast('Успех!', 'Изображение сохранено на ваше устройство.', 'success');
+        }).catch(err => {
+            console.error(err);
+            showToast('Ошибка экспорта', 'Не удалось скачать изображение. Попробуйте еще раз.', 'error');
+        });
+    }
+
+    // Sequence Queue exporter to bundle multiple files
+    async function downloadAllSlides() {
+        showToast('Запуск генератора', 'Начался экспорт всей карусели. Пожалуйста, не закрывайте вкладку.');
+        const originalIndex = currentSlideIndex;
+
+        for (let i = 0; i < slides.length; i++) {
+            selectSlide(i);
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            const previewEl = document.getElementById('slide-preview-container');
+            const canvas = await html2canvas(previewEl, {
+                scale: 3,
+                useCORS: true,
+                backgroundColor: null
+            });
+            
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `horizon_slide_${i + 1}_of_${slides.length}.png`;
+            link.href = dataUrl;
+            link.click();
+        }
+
+        selectSlide(originalIndex);
+        showToast('Экспорт завершен!', 'Все изображения успешно сохранены.', 'success');
+    }
+
+    // Dynamic alerts overlay
+    function showToast(title, msg, type = 'success') {
+        const toast = document.getElementById('toast-notification');
+        const iconBox = document.getElementById('toast-icon-box');
+        document.getElementById('toast-title').innerText = title;
+        document.getElementById('toast-message').innerText = msg;
+
+        if (type === 'error') {
+            iconBox.className = "p-2 bg-red-500/10 text-red-400 rounded-lg shrink-0";
+            iconBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-lg"></i>`;
+        } else {
+            iconBox.className = "p-2 bg-emerald-500/10 text-emerald-400 rounded-lg shrink-0";
+            iconBox.innerHTML = `<i class="fa-solid fa-circle-check text-lg"></i>`;
+        }
+
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-24', 'opacity-0');
+        }, 3500);
+    }
+</script>
+</body>
+</html>
